@@ -1,0 +1,109 @@
+version: 2
+
+models:
+
+  - name: dim_content
+    description: >
+      Content dimension containing both movies and series with aggregated
+      genre information, lifecycle metrics, and derived engagement attributes.
+      One row per content_id.
+    columns:
+
+      - name: content_id
+        description: Primary key for content.
+        tests:
+          - not_null
+          - unique
+
+      - name: title
+        description: Title of the content.
+        tests:
+          - not_null
+
+      - name: type
+        description: Type of content (Movie or Series).
+        tests:
+          - not_null
+
+      - name: rating
+        description: Content maturity or audience rating.
+
+      - name: production_budget
+        description: Production budget allocated for the content.
+
+      - name: movie_duration_minutes
+        description: Duration in minutes if content is a movie; null for series.
+
+      - name: movie_release_year
+        description: Release year if content is a movie; null for series.
+
+      - name: seasons
+        description: Number of seasons if content is a series; null for movies.
+
+      - name: avg_episode_duration
+        description: Average episode duration for series content.
+
+      - name: total_episodes
+        description: Total number of episodes across all seasons for series content.
+
+      - name: genres
+        description: Comma-separated list of genres associated with the content.
+
+      - name: total_lifetime_views
+        description: Total accumulated views across movies or series.
+
+  - name: dim_date
+    description: >
+      Date dimension covering calendar and fiscal attributes
+      used for time-based analysis.
+    columns:
+
+      - name: date_id
+        description: Surrogate key in YYYYMMDD format.
+        tests:
+          - not_null
+          - unique
+
+      - name: date_day
+        description: Calendar date.
+        tests:
+          - not_null
+
+      - name: year
+        description: Calendar year.
+
+      - name: quarter
+        description: Calendar quarter (1–4).
+
+      - name: month
+        description: Calendar month (1–12).
+
+      - name: month_name
+        description: Full name of the month.
+
+      - name: day_of_month
+        description: Day of the month (1–31).
+
+      - name: day_of_week_iso
+        description: ISO day of week (1=Monday, 7=Sunday).
+
+      - name: day_name
+        description: Full name of the day.
+
+      - name: week_of_year
+        description: Week number of the year.
+
+      - name: is_weekend
+        description: Indicates whether the date falls on a weekend.
+
+  - name: dim_users
+    description: >
+      User dimension containing platform users and their descriptive attributes.
+      One row per user.
+    columns:
+
+      - name: user_id
+        description: Primary key for users.
+        tests:
+          - not_null
+          - unique

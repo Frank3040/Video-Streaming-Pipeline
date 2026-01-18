@@ -1,0 +1,68 @@
+version: 2
+
+models:
+
+  - name: fact_viewing_sessions
+    description: >
+      Fact table at the viewing session grain.
+      Each row represents a single user-content viewing session,
+      enabling engagement, retention, and technical performance analysis.
+    columns:
+
+      - name: session_id
+        description: Degenerate dimension representing a unique viewing session.
+        tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: Foreign key to dim_users.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_users')
+              field: user_id
+
+      - name: content_id
+        description: Foreign key to dim_content.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_content')
+              field: content_id
+
+      - name: watch_date_id
+        description: Foreign key to dim_date (YYYYMMDD format).
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_id
+
+      - name: watch_duration_minutes
+        description: Total minutes watched during the session.
+        tests:
+          - not_null
+
+      - name: completion_percentage
+        description: Percentage of the content completed during the session.
+        tests:
+          - not_null
+
+      - name: is_completed_session
+        description: Boolean flag indicating whether the session reached completion threshold (≥90%).
+
+      - name: device_type
+        description: Device used for the viewing session (e.g., Mobile, TV, Web).
+        tests:
+          - not_null
+
+      - name: quality_level
+        description: Streaming quality level used during the session (e.g., SD, HD, 4K).
+        tests:
+          - not_null
+
+      - name: session_count
+        description: Helper metric always set to 1, used for aggregation in BI tools.
+        tests:
+          - not_null
