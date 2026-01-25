@@ -94,11 +94,11 @@ The Airflow DAG `video_streaming_elt_pipeline` consists of the following key tas
 
 First section:
 
-![Power BI Dashboard Screenshot](/project_images/p2-streaming/p2-3.png)
+![Power BI Dashboard Screenshot](images/p2-3.png)
 
 Second section:
 
-![Power BI Dashboard Screenshot](/project_images/p2-streaming/p2-4.png)
+![Power BI Dashboard Screenshot](images/p2-4.png)
 
 A **Power BI dashboard** was built on top of the dimensional model to visualize key performance indicators (KPIs), including:
 - User demographics and subscription distribution  
